@@ -2,38 +2,75 @@
 
 A Python CLI application that fetches **live weather** and **Air Quality Index (AQI)** data using the OpenWeather API.
 
+---
+
 ## Features
 
-- Weather by city
-- AQI information
-- Search history (last 5 searches)
+- Fetch weather by city
+- Temperature, humidity, wind speed and condition
+- Air Quality Index (AQI)
+- Save last 5 searches
 - Error handling
-- `.env` API key support
+- Secure API key using `.env`
+
+---
 
 ## Installation
+
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Create `.env`
+Create `.env` from `.env.example`
+
+Example:
 
 ```env
-OPENWEATHER_API_KEY=your_api_key
+OPENWEATHER_API_KEY=your_api_key_here
 ```
 
-Run:
+Get API key from:
+
+https://openweathermap.org/api
+
+---
+
+## Run
 
 ```bash
 python main.py
 ```
 
+---
+
 ## Commands
 
 ```plaintext
-history → View searches
-exit → Close app
+history → View previous searches
+exit → Close application
 ```
 
+---
+
+## Project Structure
+
+```plaintext
+weather-dashboard/
+│
+├── main.py
+├── history.json
+├── .env.example
+├── requirements.txt
+├── README.md
+└── Screenshots/
+```
+
+---
+
 ## Screenshots
-![alt text](Screenshots/image.png)
+
+### Weather Output
+
+![Weather Output](Screenshots/image.png)
