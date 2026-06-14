@@ -1,10 +1,11 @@
- import requests
+import requests
 import os
 from dotenv import load_dotenv
 
 load_dotenv()
 
 API_KEY = os.getenv("OPENWEATHER_API_KEY")
+
 
 city = input("Enter city name: ")
 
@@ -15,6 +16,14 @@ url = (
     f"&units=metric"
 )
 
-response = requests.get(url)
+data = requests.get(url).json()
 
-print(response.json())
+print("\nWeather Report\n")
+
+print("Temperature:", data["main"]["temp"], "°C")
+
+print("Humidity:", data["main"]["humidity"], "%")
+
+print("Wind:", data["wind"]["speed"])
+
+print("Condition:", data["weather"][0]["description"])
