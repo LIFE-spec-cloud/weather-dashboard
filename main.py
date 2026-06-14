@@ -6,24 +6,31 @@ load_dotenv()
 
 API_KEY = os.getenv("OPENWEATHER_API_KEY")
 
+city = input("Enter city: ")
 
-city = input("Enter city name: ")
-
-url = (
+weather_url = (
     f"https://api.openweathermap.org/data/2.5/weather"
     f"?q={city}"
     f"&appid={API_KEY}"
     f"&units=metric"
 )
 
-data = requests.get(url).json()
+weather = requests.get(weather_url).json()
 
-print("\nWeather Report\n")
+lat = weather["coord"]["lat"]
+lon = weather["coord"]["lon"]
 
-print("Temperature:", data["main"]["temp"], "°C")
+aqi_url = (
+    f"https://api.openweathermap.org/data/2.5/air_pollution"
+    f"?lat={lat}"
+    f"&lon={lon}"
+    f"&appid={API_KEY}"
+)
 
-print("Humidity:", data["main"]["humidity"], "%")
+aqi = requests.get(aqi_url).json()
 
-print("Wind:", data["wind"]["speed"])
+print("\nTemperature:", weather["main"]["temp"])
 
-print("Condition:", data["weather"][0]["description"])
+print("Humidity:", weather["main"]["humidity"])
+
+print("AQI:", aqi["list"][0]["main"]["aqi"])
