@@ -3,5 +3,15 @@
         "city": "Delhi",
         "temperature": 33.65,
         "aqi": 2
+    },
+    {
+        "city": "Chandigarh",
+        "temperature": 28.23,
+        "aqi": 3
+    },
+    {
+        "city": "Mumbai",
+        "temperature": 31.32,
+        "aqi": 1
     }
 ]

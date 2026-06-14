@@ -34,3 +34,6 @@ python main.py
 history → View searches
 exit → Close app
 ```
+
+## Screenshots
+![alt text](Screenshots/image.png)
